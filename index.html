@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>AgriConnect Platform</h1>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-section="business">Business</button>
+            <button class="tab-btn" data-section="customer">Customer</button>
+            <button class="tab-btn" data-section="communities">Communities</button>
+        </nav>
+
+        <!-- Business Section -->
+        <section id="business-section" class="content-section active">
+            <h2>Business (B2B) Dashboard</h2>
+            
+            <!-- Drone Form -->
+            <div class="form-card">
+                <h3>Drone Input</h3>
+                <form id="drone-form">
+                    <div class="form-group">
+                        <label for="drone-price">Price:</label>
+                        <input type="number" id="drone-price" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="drone-picture">Picture URL:</label>
+                        <input type="text" id="drone-picture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drone-version">Drone Version:</label>
+                        <input type="text" id="drone-version" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Drone</button>
+                </form>
+                <div class="message" id="drone-message"></div>
+            </div>
+
+            <!-- Tractor Form -->
+            <div class="form-card">
+                <h3>Tractor Input</h3>
+                <form id="tractor-form">
+                    <div class="form-group">
+                        <label for="tractor-price">Price:</label>
+                        <input type="number" id="tractor-price" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tractor-picture">Picture URL:</label>
+                        <input type="text" id="tractor-picture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tractor-version">Tractor Version:</label>
+                        <input type="text" id="tractor-version" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Tractor</button>
+                </form>
+                <div class="message" id="tractor-message"></div>
+            </div>
+
+            <!-- Export Crops Form -->
+            <div class="form-card">
+                <h3>Export Crops Input</h3>
+                <form id="export-form">
+                    <div class="form-group">
+                        <label for="export-crop">Crop Type/Name:</label>
+                        <input type="text" id="export-crop" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="export-price">Price:</label>
+                        <input type="number" id="export-price" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="export-picture">Picture URL:</label>
+                        <input type="text" id="export-picture" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Export Crop</button>
+                </form>
+                <div class="message" id="export-message"></div>
+            </div>
+
+            <!-- Workers Form -->
+            <div class="form-card">
+                <h3>Workers Input</h3>
+                <form id="worker-form">
+                    <div class="form-group">
+                        <label for="worker-name">Name:</label>
+                        <input type="text" id="worker-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="worker-age">Age:</label>
+                        <input type="number" id="worker-age" required min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="worker-experience">Experience (years):</label>
+                        <input type="number" id="worker-experience" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="worker-skills">Skills (comma-separated):</label>
+                        <input type="text" id="worker-skills" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="worker-contact">Contact Number:</label>
+                        <input type="text" id="worker-contact" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Worker</button>
+                </form>
+                <div class="message" id="worker-message"></div>
+            </div>
+        </section>
+
+        <!-- Customer Section -->
+        <section id="customer-section" class="content-section">
+            <h2>Customer (B2C) Dashboard</h2>
+
+            <!-- Drones Display -->
+            <div class="display-section">
+                <h3>Drones</h3>
+                <div id="drones-display" class="cards-container"></div>
+            </div>
+
+            <!-- Tractors Display -->
+            <div class="display-section">
+                <h3>Tractors</h3>
+                <div id="tractors-display" class="cards-container"></div>
+            </div>
+
+            <!-- Export Crops Display -->
+            <div class="display-section">
+                <h3>Export Crops</h3>
+                <div id="exports-display" class="cards-container"></div>
+            </div>
+
+            <!-- Workers Display -->
+            <div class="display-section">
+                <h3>Workers</h3>
+                <div id="workers-display" class="cards-container"></div>
+            </div>
+
+            <!-- Community Volunteers Display -->
+            <div class="display-section">
+                <h3>Community Volunteers</h3>
+                <div id="volunteers-display" class="cards-container"></div>
+            </div>
+
+            <!-- AI Weather Dashboard -->
+            <div class="form-card weather-dashboard">
+                <h3>AI Weather & Crop Suggestion Dashboard</h3>
+                <form id="weather-form">
+                    <div class="form-group">
+                        <label for="location">Location:</label>
+                        <input type="text" id="location" required placeholder="City or District">
+                    </div>
+                    <div class="form-group">
+                        <label for="temperature">Current Temperature (°C):</label>
+                        <input type="number" id="temperature" required step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="rain-chance">Rain Chance:</label>
+                        <select id="rain-chance" required>
+                            <option value="">Select...</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Get Crop Suggestion</button>
+                </form>
+                <div id="weather-results" class="weather-results"></div>
+            </div>
+        </section>
+
+        <!-- Communities Section -->
+        <section id="communities-section" class="content-section">
+            <h2>Communities Dashboard</h2>
+            
+            <div class="form-card">
+                <h3>Register Community Volunteer</h3>
+                <form id="volunteer-form">
+                    <div class="form-group">
+                        <label for="volunteer-name">Name:</label>
+                        <input type="text" id="volunteer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteer-age">Age:</label>
+                        <input type="number" id="volunteer-age" required min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteer-contact">Contact Number:</label>
+                        <input type="text" id="volunteer-contact" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Community Volunteer</button>
+                </form>
+                <div class="message" id="volunteer-message"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
